@@ -70,3 +70,14 @@ export function publicView(g: StoredGift): PublicGift {
   if (cover) view.coverPhotoUrl = cover;
   return view;
 }
+
+export type OwnerGift = Omit<StoredGift, "editTokenHash" | "reports"> & { photoUrls: Record<string, string> };
+
+/** What the maker sees on their own page: everything except secrets. */
+export function ownerView(g: StoredGift): OwnerGift {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { editTokenHash, reports, ...rest } = g;
+  const photoUrls: Record<string, string> = {};
+  for (const [slot, key] of Object.entries(g.photoSlots)) photoUrls[slot] = photoUrl(g.id, key);
+  return { ...rest, photoUrls };
+}

@@ -49,3 +49,24 @@ describe("publicView", () => {
     expect(v.stripeSessionId).toBeUndefined();
   });
 });
+
+import { ownerView } from "@/lib/gating";
+
+describe("ownerView", () => {
+  it("hides the token hash and report count but keeps edit details", () => {
+    const g = makeStored({ ...rich, premium: true, openedAt: "2026-12-24T18:03:00.000Z" });
+    const v = ownerView(g) as unknown as Record<string, unknown>;
+    expect(v.editTokenHash).toBeUndefined();
+    expect(v.reports).toBeUndefined();
+    expect(v.openedAt).toBe("2026-12-24T18:03:00.000Z");
+    expect((v.memories as unknown[]).length).toBe(5);
+  });
+
+  it("lists a URL for every photo slot", () => {
+    const v = ownerView(makeStored({ ...rich, premium: true }));
+    expect(v.photoUrls).toEqual({
+      cover: "/api/photo/abcdefghjkmn/cover-aaaa.jpg",
+      mem1x: "/api/photo/abcdefghjkmn/mem1x-bbbb.jpg",
+    });
+  });
+});
