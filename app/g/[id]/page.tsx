@@ -28,9 +28,10 @@ export async function generateViewport({ params }: Props): Promise<Viewport> {
   return { themeColor: g ? OCCASIONS[g.occasion].palette.bg : "#0f3b2e" };
 }
 
-export default async function GiftPage({ params }: Props) {
+export default async function GiftPage({ params, searchParams }: Props & { searchParams: Promise<{ open?: string }> }) {
   const { id } = await params;
+  const { open } = await searchParams;
   const g = await loadGift(id);
   if (!g) notFound();
-  return <GiftExperience gift={publicView(g)} />;
+  return <GiftExperience gift={publicView(g)} startOpen={id === "demo" && open === "1"} />;
 }

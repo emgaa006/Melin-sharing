@@ -18,13 +18,15 @@ interface Props {
   preview?: boolean;
   /** rendered inside a container (phone mockup) instead of full screen */
   embedded?: boolean;
+  /** skip the wrapped box (arriving from the landing page's box, already unwrapped) */
+  startOpen?: boolean;
 }
 
-export function GiftExperience({ gift, preview = false, embedded = false }: Props) {
+export function GiftExperience({ gift, preview = false, embedded = false, startOpen = false }: Props) {
   const occasion = OCCASIONS[gift.occasion];
   const p = occasion.palette;
   const [phase, setPhase] = useState<Phase>(() =>
-    gift.revealAt && Date.parse(gift.revealAt) > Date.now() ? "countdown" : "wrapped",
+    gift.revealAt && Date.parse(gift.revealAt) > Date.now() ? "countdown" : startOpen ? "story" : "wrapped",
   );
   const [burst, setBurst] = useState(0);
   const [muted, setMuted] = useState(false);
@@ -42,6 +44,19 @@ export function GiftExperience({ gift, preview = false, embedded = false }: Prop
   }, [embedded]);
 
   useEffect(() => () => music.current?.dispose(), []);
+
+  // Arriving already unwrapped: celebrate, and play music if the visitor has interacted with the site.
+  useEffect(() => {
+    if (!startOpen || phase !== "story") return;
+    setBurst((b) => b + 1);
+    const activation = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation;
+    if (gift.melody !== "none" && activation?.hasBeenActive) {
+      music.current ??= createMusicBox();
+      music.current.play(gift.melody);
+    }
+    // once, on arrival
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const unlock = useCallback(() => setPhase("wrapped"), []);
 
