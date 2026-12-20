@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tinybow morgenpakke</title>
+<meta name="claude:search" content="A launch checklist and marketing kit for Tinybow, a digital gift maker. Tick off today's setup steps, see the revenue math as steps, copy ready-made social posts with one tap, and follow a launch calendar from Christmas to Valentine's Day. Spruce green and ribbon red, with an illustrated gift box. Also a launch plan, marketing playbook or go-to-market checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fdf8ee,#0b1d17);--alt:light-dark(#f4e9d6,#10281f);--card:light-dark(#fff,#0f2a21);
+  --ink:light-dark(#231d17,#f3ead8);--mute:light-dark(#66584a,#bcb19d);--line:light-dark(#e2d3ba,#25473b);
+  --accent:light-dark(#c21f30,#ff7480);--spruce:#0f3b2e;--bow:#d62839;--gold:#e9b949;--paper:#fdf8ee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5.2vw,52px);letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:20px;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--alt)}
+.hero{background:var(--spruce);color:#f6eedd}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center}
+.when{font-size:15px;color:#cfe0d6;margin-bottom:14px}
+.lede{font-size:18px;max-width:58ch;margin-top:18px;color:#e9e1cf}
+.lede b{color:#fff}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--bow);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn.ghost{background:transparent;color:#f6eedd;box-shadow:inset 0 0 0 2px rgba(246,238,221,.55)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.art svg{width:100%;height:auto;display:block;max-height:420px}
+nav.links{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:8px max(5vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto}
+nav.links a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:10px 14px;border-radius:999px}
+nav.links a:hover{background:var(--alt)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+.head h2{margin-bottom:10px}
+.head p{color:var(--mute);max-width:60ch}
+.meter{flex:1 1 260px;max-width:420px}
+.meter span{display:block;font-weight:700;margin-bottom:6px}
+.track{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:var(--bow);border-radius:99px;transition:width .3s}
+.todo{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px}
+.todo label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px;cursor:pointer;min-height:44px;height:100%}
+.todo input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--bow)}
+.todo b{display:block;font-size:17px}
+.todo small{display:block;color:var(--mute);font-size:15px;margin-top:3px}
+.todo small a{font-weight:700}
+.todo label:has(input:checked) b{text-decoration:line-through;text-decoration-color:var(--accent)}
+.todo label:has(input:checked){opacity:.7}
+.opt{font-weight:500;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.step strong{display:block;font-family:Fraunces,Georgia,serif;font-size:clamp(30px,4vw,44px);line-height:1;color:var(--accent)}
+.step span{display:block;margin-top:8px;color:var(--mute);font-size:15px}
+.note{margin-top:18px;color:var(--mute);max-width:75ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Figtree,system-ui,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--spruce);border-color:var(--spruce);color:#f6eedd}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:14px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.post[hidden]{display:none}
+.ch{font-size:14px;font-weight:700;color:var(--accent)}
+.post .how{color:var(--mute);font-size:15px}
+.post ol{margin:0;padding-left:20px;color:var(--mute);font-size:15px}
+.post pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 Figtree,system-ui,sans-serif;background:var(--alt);border-radius:10px;padding:14px;flex:1}
+.copy{align-self:flex-start;min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:var(--bow);color:#fff;font:700 15px Figtree,system-ui,sans-serif;cursor:pointer}
+.copy.done{background:var(--spruce)}
+.plan{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.plan li{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.plan .d{font-weight:700}
+.plan .d small{display:block;font-weight:500;color:var(--mute)}
+.plan li.now .d{color:var(--accent)}
+.pill{display:inline-block;margin-left:8px;padding:1px 10px;border-radius:99px;background:var(--bow);color:#fff;font-size:13px;font-weight:700;vertical-align:2px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.rule h3{margin-bottom:8px}
+.rule p{color:var(--mute);font-size:15px}
+.tech{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.tech a,.tech div{display:block;padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none}
+.tech b{display:block}
+.tech span{color:var(--mute);font-size:15px}
+code{font-size:.92em;overflow-wrap:anywhere;background:var(--alt);padding:1px 6px;border-radius:6px}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center}
+.tag{font-family:"Nanum Pen Script",cursive}
+@media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}.art{max-width:360px;margin:0 auto;order:-1}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.plan li{grid-template-columns:minmax(0,1fr);gap:4px}.art{max-width:280px}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="when">Søndag 20. december 2026 · status fra Claude</p>
+      <h1>Tinybow kører. Nu mangler den kun din Stripe-nøgle.</h1>
+      <p class="lede">Alle kan allerede lave og sende gratis gaver på <b>tinybow.vercel.app</b>, og det er testet på den rigtige server, at det virker at gemme gaver. Premium til 4,99 $ kan købes, så snart nøglen ligger i Vercel. <b>Omsætning indtil videre: 0 kr.</b> Herunder står præcis, hvad du gør nu, og alle opslag er klar til at kopiere.</p>
+      <div class="cta">
+        <a class="btn" href="https://tinybow.vercel.app">Åbn Tinybow</a>
+        <a class="btn ghost" href="https://tinybow.vercel.app/g/demo">Se eksempel-gaven</a>
+      </div>
+    </div>
+    <figure class="art" style="margin:0">
+      <svg viewBox="0 0 400 380" role="img" aria-label="En gaveæske med rød indpakning, guldbånd og et mærkat hvor der står tinybow">
+        <g fill="#fff" opacity=".55">
+          <circle cx="40" cy="40" r="3"/><circle cx="120" cy="24" r="2"/><circle cx="350" cy="30" r="3"/><circle cx="380" cy="120" r="2"/><circle cx="20" cy="150" r="2"/><circle cx="70" cy="230" r="3"/><circle cx="360" cy="230" r="2.5"/><circle cx="250" cy="20" r="2"/><circle cx="30" cy="300" r="2"/><circle cx="385" cy="320" r="2"/>
+        </g>
+        <ellipse cx="200" cy="352" rx="150" ry="14" fill="#000" opacity=".28"/>
+        <rect x="88" y="186" width="224" height="160" rx="8" fill="#d62839"/>
+        <path d="M262 186h42a8 8 0 0 1 8 8v144a8 8 0 0 1-8 8h-42z" fill="#a81b2a"/>
+        <rect x="88" y="186" width="8" height="160" rx="4" fill="#ec5a67"/>
+        <rect x="88" y="186" width="224" height="14" fill="#8f1623" opacity=".55"/>
+        <rect x="184" y="186" width="32" height="160" fill="#e9b949"/>
+        <rect x="204" y="186" width="12" height="160" fill="#c9962e"/>
+        <rect x="74" y="150" width="252" height="44" rx="8" fill="#e23a4a"/>
+        <path d="M276 150h42a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8h-42z" fill="#b81f2f"/>
+        <rect x="74" y="150" width="252" height="7" rx="3.5" fill="#f2737e"/>
+        <rect x="182" y="150" width="36" height="44" fill="#e9b949"/>
+        <rect x="205" y="150" width="13" height="44" fill="#c9962e"/>
+        <path d="M200 146c-30-34-78-40-82-14-4 24 46 26 82 14z" fill="#e9b949"/>
+        <path d="M200 146c-26-22-60-26-64-12-2 10 30 16 64 12z" fill="#c9962e"/>
+        <path d="M200 146c30-34 78-40 82-14 4 24-46 26-82 14z" fill="#e9b949"/>
+        <path d="M200 146c26-22 60-26 64-12 2 10-30 16-64 12z" fill="#f3d27a"/>
+        <path d="M194 150c-12 18-22 34-34 44l14 4c10-12 18-28 26-44z" fill="#c9962e"/>
+        <path d="M206 150c12 18 22 34 34 44l-14 4c-10-12-18-28-26-44z" fill="#e9b949"/>
+        <circle cx="200" cy="146" r="14" fill="#f3d27a"/>
+        <circle cx="205" cy="150" r="9" fill="#d9a63a"/>
+        <path d="M212 140c40-30 80-40 104-26" fill="none" stroke="#f6eedd" stroke-width="2.5" stroke-linecap="round"/>
+        <g transform="rotate(14 330 120)">
+          <path d="M300 96h66a6 6 0 0 1 6 6v44a6 6 0 0 1-6 6h-66l-18-28z" fill="#fdf8ee"/>
+          <path d="M300 140h66a6 6 0 0 0 6-6v12a6 6 0 0 1-6 6h-66l-18-28z" fill="#e7dcc6"/>
+          <circle cx="295" cy="124" r="4.5" fill="#0f3b2e"/>
+          <text x="341" y="131" text-anchor="middle" font-family="Nanum Pen Script, cursive" font-size="26" fill="#231d17">tinybow</text>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</header>
+
+<nav class="links" aria-label="Afsnit">
+  <a href="#i-dag">I dag</a><a href="#tal">Tal</a><a href="#opslag">Opslag</a><a href="#plan">Plan</a><a href="#regler">Penge og regler</a><a href="#teknik">Teknik</a>
+</nav>
+
+<main>
+<section id="i-dag" class="band">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Det gør du i dag</h2>
+        <p>Kryds af undervejs. Dine flueben gemmes kun i denne browser. Hele opskriften står også i <code>docs/MORNING-CHECKLIST.md</code>.</p>
+      </div>
+      <div class="meter" aria-live="polite"><span id="count">0 af 9 klaret</span><div class="track"><div class="fill" id="bar"></div></div></div>
+    </div>
+    <ul class="todo" id="todo">
+      <li><label><input type="checkbox" id="t-stripe"><span><b>Opret en Stripe-konto</b><small>Gratis, intet månedligt gebyr: <a href="https://dashboard.stripe.com/register">dashboard.stripe.com/register</a>. Udfyld dine oplysninger og din bankkonto.</small></span></label></li>
+      <li><label><input type="checkbox" id="t-testkey"><span><b>Læg test-nøglen i Vercel og tryk Redeploy</b><small>Kopier din <code>sk_test_…</code> fra <a href="https://dashboard.stripe.com/test/apikeys">API keys</a>. Gem den som <code>STRIPE_SECRET_KEY</code> (Production) under <a href="https://vercel.com/melin-corporate/tinybow/settings/environment-variables">Environment Variables</a>, og tryk Deployments → ⋯ → Redeploy.</small></span></label></li>
+      <li><label><input type="checkbox" id="t-testbuy"><span><b>Lav et testkøb</b><small>Lav en gave, tryk Unlock Premium, og betal med kortet <code>4242 4242 4242 4242</code>, en vilkårlig fremtidig dato og en vilkårlig CVC.</small></span></label></li>
+      <li><label><input type="checkbox" id="t-live"><span><b>Skift til live-nøglen</b><small>Erstat værdien med din <code>sk_live_…</code>, og tryk Redeploy igen. Nu kan du sælge.</small></span></label></li>
+      <li><label><input type="checkbox" id="t-owner"><span><b>Skriv dine oplysninger ind</b><small><code>CONTACT_EMAIL</code>, <code>OWNER_NAME</code>, <code>OWNER_ADDRESS</code> og evt. <code>OWNER_VAT</code>. Læg dem ind sammen med nøglen, så er én Redeploy nok.</small></span></label></li>
+      <li><label><input type="checkbox" id="t-spend"><span><b>Sæt et loft over regningen</b><small>Vercel → teamets Settings → Billing → Spend Management. Vælg et beløb, få besked, og lad projekterne pause, hvis loftet nås.</small></span></label></li>
+      <li><label><input type="checkbox" id="t-gift"><span><b>Lav din egen gave</b><small>Til en du holder af. Optag skærmen, mens den pakkes op: det er råmaterialet til dine videoer.</small></span></label></li>
+      <li><label><input type="checkbox" id="t-post"><span><b>Post video 1, X-tråden og LinkedIn</b><small>Teksterne ligger under <a href="#opslag">Opslag</a>. Skriv det rigtige tal, også når det er 0 $.</small></span></label></li>
+      <li><label><input type="checkbox" id="t-hook"><span><b>Webhook i Stripe <span class="opt">(valgfrit)</span></b><small>Endpoint <code>https://tinybow.vercel.app/api/stripe/webhook</code>, hændelserne <code>checkout.session.completed</code> og <code>checkout.session.async_payment_succeeded</code>. Signing secret → <code>STRIPE_WEBHOOK_SECRET</code> → Redeploy.</small></span></label></li>
+    </ul>
+  </div>
+</section>
+
+<section id="tal" class="band alt">
+  <div class="wrap">
+    <div class="head"><div><h2>2.000 $ kræver cirka 15.000 gaver</h2><p>Sådan hænger tallene sammen, hvis 3 % af dem, der laver en gave, køber Premium. Procenten er et skøn, ikke en målt værdi.</p></div></div>
+    <div class="steps">
+      <div class="step"><strong>15.000</strong><span>mennesker laver en gave</span></div>
+      <div class="step"><strong>3 %</strong><span>opgraderer til Premium</span></div>
+      <div class="step"><strong>440</strong><span>salg à 4,99 $</span></div>
+      <div class="step"><strong>≈ 2.000 $</strong><span>ca. 4,5 $ pr. salg efter Stripes gebyr</span></div>
+    </div>
+    <p class="note">Det kræver typisk, at mindst én video eller ét opslag går viralt. Uden det er 0–30 salg i den første uge et realistisk bud. Julen er en deadline, så post ofte og hurtigt frem til den 24. Valentinsdag er næste store chance.</p>
+  </div>
+</section>
+
+<section id="opslag" class="band">
+  <div class="wrap">
+    <div class="head"><div><h2>Opslag klar til at kopiere</h2><p>Engelsk til de internationale kanaler, dansk til dit eget netværk. Der er ingen falske anmeldelser eller opdigtede tal. Vis kun rigtige reaktioner, og spørg om lov først.</p></div></div>
+    <div class="chips" id="chips" role="group" aria-label="Vis kanal">
+      <button class="chip" aria-pressed="true" data-f="all">Alle</button>
+      <button class="chip" aria-pressed="false" data-f="video">Video</button>
+      <button class="chip" aria-pressed="false" data-f="reddit">Reddit</button>
+      <button class="chip" aria-pressed="false" data-f="ph">Product Hunt</button>
+      <button class="chip" aria-pressed="false" data-f="hn">Hacker News</button>
+      <button class="chip" aria-pressed="false" data-f="x">X</button>
+      <button class="chip" aria-pressed="false" data-f="li">LinkedIn</button>
+      <button class="chip" aria-pressed="false" data-f="dk">Dansk</button>
+      <button class="chip" aria-pressed="false" data-f="dm">Influencere</button>
+    </div>
+    <div class="posts" id="posts">
+
+      <article class="post" data-ch="video">
+        <span class="ch">TikTok / Reels · dag 1</span>
+        <h3>"AI'en byggede det, mens jeg sov"</h3>
+        <ol>
+          <li>0–2 s: dig i sengen. Tekst: <i>I told an AI to make me $2,000 while I slept 😴</i></li>
+          <li>2–8 s: forsiden, tryk på gaven, den pakkes op. Tekst: <i>I woke up to this</i></li>
+          <li>8–18 s: lav hurtigt en gave med navne, et minde og kuponen "One breakfast in bed".</li>
+          <li>18–25 s: Stripe på 0 $. Tekst: <i>Revenue: $0. Can it hit $2,000 by Christmas? Day 1.</i></li>
+        </ol>
+        <pre>Day 1 of letting an AI run a tiny business. Revenue so far: $0. Make someone a gift and help me find out if it works 🎁 tinybow.vercel.app #buildinpublic #ai #lastminutegift #christmasgift</pre>
+        <button class="copy">Kopier tekst</button>
+      </article>
+
+      <article class="post" data-ch="video">
+        <span class="ch">TikTok / Reels</span>
+        <h3>"5 minutter til gaven"</h3>
+        <p class="how">Hook: <i>Forgot a gift? You have 5 minutes. Watch.</i> Timer fra 4:59 i hjørnet. Lav en gave i hurtig gengivelse, og slut med indpakning, minder og en kupon med stempel.</p>
+        <pre>The last-minute gift that doesn't feel last-minute. Free, no app: tinybow.vercel.app #lastminutegift #christmas #giftideas</pre>
+        <button class="copy">Kopier tekst</button>
+      </article>
+
+      <article class="post" data-ch="video">
+        <span class="ch">TikTok / Reels</span>
+        <h3>Kuponhæftet</h3>
+        <p class="how">Hook: <i>A coupon book they can actually redeem from their phone.</i> Vis "Movie night, you pick", "One full day without dishes" og "A massage, no time limit". Tryk Redeem, og stemplet lander.</p>
+        <pre>Coupon book for your partner, but make it digital 🎟️ tinybow.vercel.app #couponbook #giftforhim #giftforher</pre>
+        <button class="copy">Kopier tekst</button>
+      </article>
+
+      <article class="post" data-ch="video">
+        <span class="ch">TikTok / Reels · Premium</span>
+        <h3>Kæreste på afstand</h3>
+        <p class="how">Hook: <i>Long distance this Christmas? Send them something to unwrap.</i> Vis nedtællingen til kl. 8 juledag og derefter minderne med fotos.</p>
+        <pre>For long-distance couples: it stays wrapped until the moment you choose ⏳ tinybow.vercel.app #longdistance #ldr #christmas</pre>
+        <button class="copy">Kopier tekst</button>
+      </article>
+
+      <article class="post" data-ch="video">
+        <span class="ch">TikTok / Reels</span>
+        <h3>QR-kortet under træet</h3>
+        <p class="how">Hook: <i>Digital gift, but they still get to open an envelope.</i> Print kortet fra gavens side, læg det i en kuvert, scan QR-koden, og gaven åbner på mobilen.</p>
+        <pre>Print the card, hide it under the tree, let them scan it 🎄 tinybow.vercel.app</pre>
+        <button class="copy">Kopier tekst</button>
+      </article>
+
+      <article class="post" data-ch="reddit">
+        <span class="ch">Reddit · r/SideProject, r/IMadeThis</span>
+        <h3>I built a small "last-minute gift" maker: you make it in 5 minutes, they unwrap it on their phone</h3>
+        <p class="how">Læs forummets regler først. Post én gang pr. forum, og svar på kommentarerne. r/webdev kun om lørdagen ("Showoff Saturday").</p>
+        <pre>Hey! I made Tinybow (tinybow.vercel.app) for people who are late with gifts (me, every year).
+
+You add a few memories, reasons you love someone, a little coupon book, a letter and your song. They get a link, unwrap a gift box on their phone (music box + confetti) and swipe through it. Coupons can be redeemed with a stamp.
+
+- No account, no app. Your private edit link stays in your browser.
+- Free to use. There's an optional $4.99 Premium per gift for photos and a countdown.
+- You can print a card with a QR code to put under the tree.
+
+Here's an example gift: tinybow.vercel.app/g/demo
+
+It's brand new, so I'd love honest feedback: what's confusing, what's missing, what would make you actually send one?</pre>
+        <button class="copy">Kopier tekst</button>
+      </article>
+
+      <article class="post" data-ch="ph">
+        <span class="ch">Product Hunt · tagline og beskrivelse</span>
+        <h3>Tinybow</h3>
+        <p class="how">Gratis at lancere. Dagen starter kl. 09:01 dansk tid. Forslag: tirsdag 22. december, eller tirsdag 9. februar med Valentinsdag som vinkel.</p>
+        <pre>Make a gift in 5 minutes. They unwrap it on their phone.
+
+Tinybow turns memories, reasons, a coupon book, a letter and your song into a small gift someone unwraps on their phone, with a music box and confetti. No account, no app. Free to use; Premium adds photos and a countdown.</pre>
+        <button class="copy">Kopier tekst</button>
+      </article>
+
+      <article class="post" data-ch="ph">
+        <span class="ch">Product Hunt · første kommentar</span>
+        <h3>Din kommentar som skaber</h3>
+        <pre>Hi Product Hunt! 👋
+
+Confession: Tinybow was built overnight by an AI coding agent. Before bed I asked it to build "something extraordinary" that could make $2,000. I woke up to this.
+
+It's for the moment you realize the gift is due tomorrow. In five minutes you write down a few memories, the reasons you love someone, a coupon book ("one breakfast in bed"), a letter and your song. They unwrap it on their phone.
+
+Things I like about it:
+• No account. Your private edit link lives in the part of the URL browsers never send to servers
+• The music box plays public-domain melodies synthesized in the browser
+• You can print a card with a QR code to put under the tree
+
+It's free to use; $4.99 Premium per gift adds photos and a countdown. I'd love your feedback, especially on what would make you actually send one.</pre>
+        <button class="copy">Kopier tekst</button>
+      </article>
+
+      <article class="post" data-ch="hn">
+        <span class="ch">Hacker News · Show HN</span>
+        <h3>Show HN: Tinybow – make a small gift someone unwraps on their phone</h3>
+        <p class="how">Post på en hverdag ca. kl. 15–17 dansk tid. Svar på alle kommentarer, også de kritiske.</p>
+        <pre>Tinybow is a last-minute digital gift: you add memories, reasons, a coupon book, a letter and a song link, and the recipient unwraps it on their phone.
+
+Some details HN might find interesting:
+- No accounts. Creating a gift returns a random edit token; only its SHA-256 hash is stored, and the maker's link carries it in the URL fragment (#k=…), which browsers never send to servers.
+- The music box is the Web Audio API playing public-domain melodies (Jingle Bells, Auld Lang Syne, Ode to Joy…) with a little envelope per note, so there are no audio files.
+- Snow/confetti/fireworks are a small canvas particle engine; the box unwrap is SVG + motion.
+- Gifts are JSON files in a private blob store; free gifts are trimmed to the free limits at render time, so upgrading instantly reveals what was already written.
+- Next.js 16, Stripe Checkout for an optional one-time $4.99 Premium (photos, countdown).
+
+Full disclosure: an AI coding agent built it overnight from a one-line prompt ("build something extraordinary that makes $2,000"). I'm curious what you think of the result.
+
+Example gift: https://tinybow.vercel.app/g/demo</pre>
+        <button class="copy">Kopier tekst</button>
+      </article>
+
+      <article class="post" data-ch="x">
+        <span class="ch">X · tråd i 5 dele</span>
+        <h3>Tråden om natten med AI'en</h3>
+        <p class="how">Post hver del som et svar på den forrige. Sæt en skærmoptagelse på del 2.</p>
+        <pre>1/ Last night I told an AI coding agent: "build me something extraordinary and make me $2,000 while I sleep."
+
+This morning: tinybow.vercel.app 🎁
+
+Revenue so far: $0. Here's what it built 🧵
+
+2/ It's a last-minute gift maker. In 5 minutes you add memories, reasons you love someone, a coupon book, a letter and your song.
+
+They unwrap it on their phone, with a music box and confetti.
+
+3/ No account, no app. Your private edit link lives in the part of the URL browsers never send to servers. Gift pages are hidden from search engines.
+
+4/ Free to use. $4.99 Premium per gift adds photos, a countdown and more pages.
+
+There's even a printable card with a QR code to put under the tree.
+
+5/ I'll post the real revenue every day until Christmas.
+
+Can a one-night AI build hit $2,000? Make someone a gift and help me find out 👇
+tinybow.vercel.app</pre>
+        <button class="copy">Kopier tekst</button>
+      </article>
+
+      <article class="post" data-ch="li">
+        <span class="ch">LinkedIn</span>
+        <h3>Hvad jeg lærte af at lade en AI bygge en forretning på én nat</h3>
+        <pre>The other night, before going to bed, I gave an AI one instruction: "Build me something extraordinary that can make $2,000 while I sleep."
+
+When I woke up, it had designed, built, tested and launched Tinybow (tinybow.vercel.app). It's a last-minute gift maker: in five minutes you collect memories, reasons, a coupon book and a letter, and the person you send it to unwraps it on their phone.
+
+Three things I learned:
+1. Building is no longer the bottleneck. The product, the payment flow, the legal pages and the launch plan were all there in one night.
+2. Distribution is still the human part. Revenue so far: $0. No AI posted anything for me; that's my job now.
+3. Deadlines sell. Christmas is in a few days, and "last minute" is the whole idea.
+
+I'll share the real numbers as they come. If you're late with a gift this year, try it. It's free, and I'd love your feedback.</pre>
+        <button class="copy">Kopier tekst</button>
+      </article>
+
+      <article class="post" data-ch="dk">
+        <span class="ch">Dansk · SMS / Messenger</span>
+        <h3>Til venner og familie</h3>
+        <pre>Hej! 🎁 Jeg har fået lavet en lille hjemmeside til os, der er sent ude med julegaverne. På 5 minutter laver man en digital gave med minder, "grunde til at jeg elsker dig", et kuponhæfte og et brev, og modtageren pakker den op på mobilen med musik og konfetti. Det er gratis: tinybow.vercel.app
+
+Siden er på engelsk, men du kan skrive alt på dansk. Prøv den og sig ærligt, hvad du synes. Del den gerne med én, der mangler en gave 😉</pre>
+        <button class="copy">Kopier tekst</button>
+      </article>
+
+      <article class="post" data-ch="dk">
+        <span class="ch">Dansk · Facebook / Instagram</span>
+        <h3>Opslaget om natten med AI'en</h3>
+        <pre>Jeg bad en AI om at bygge noget, der kunne tjene 2.000 dollars, mens jeg sov. Da jeg vågnede, var den her side klar: tinybow.vercel.app 🎁
+
+Det er en sidste-øjebliks-gave: du skriver et par minder, grunde til at du holder af nogen, et lille kuponhæfte ("morgenmad på sengen") og et brev, og de pakker det op på mobilen med spilledåse og konfetti. Du kan også printe et kort med QR-kode til at lægge under træet.
+
+Gratis at bruge. Omsætning indtil videre: 0 kr. Jeg deler de ærlige tal frem til jul. Mangler du en gave? Den tager 5 minutter.</pre>
+        <button class="copy">Kopier tekst</button>
+      </article>
+
+      <article class="post" data-ch="dk">
+        <span class="ch">Dansk · juleaften om morgenen</span>
+        <h3>"Glemt en gave til i aften?"</h3>
+        <pre>Glemt en gave til i aften? 🎄 På 5 minutter kan du lave en digital gave med jeres minder, et kuponhæfte og et brev, som de pakker op på mobilen med musik og konfetti. Print kortet med QR-koden, og læg det under træet. Gratis: tinybow.vercel.app</pre>
+        <button class="copy">Kopier tekst</button>
+      </article>
+
+      <article class="post" data-ch="dm">
+        <span class="ch">Influencere · personlig besked</span>
+        <h3>Gratis Premium-kode til små skabere</h3>
+        <p class="how">Send til profiler med 1.000–50.000 følgere inden for kærester, afstandsforhold, gaveidéer og "build in public". Lav koden i Stripe som en kupon på 100 %. Skriv navn og emne ind i stedet for [ ].</p>
+        <pre>Hi [name]! I love your videos about [topic]. I built a little last-minute gift maker (tinybow.vercel.app): you make it in 5 minutes and they unwrap it on their phone. Here's a free Premium code if you want to make one for someone: [CODE]. No strings attached. If you do post about it, please tag it as gifted. 🎁</pre>
+        <button class="copy">Kopier tekst</button>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="plan" class="band alt">
+  <div class="wrap">
+    <div class="head"><div><h2>Plan fra jul til Valentinsdag</h2><p>Julen er den første deadline. Hver dato har sin egen vinkel.</p></div></div>
+    <ul class="plan" id="planlist">
+      <li data-from="2026-12-20" data-to="2026-12-20"><span class="d">Søn 20. dec</span><span>Stripe op at køre: test, så live. Lav din egen gave. Video 1, X-tråden og LinkedIn.</span></li>
+      <li data-from="2026-12-21" data-to="2026-12-21"><span class="d">Man 21. dec</span><span>Video 2 (5 minutter). Reddit r/SideProject. Besked til venner og familie. Instagram Story med link. Dag-2-tal.</span></li>
+      <li data-from="2026-12-22" data-to="2026-12-22"><span class="d">Tir 22. dec</span><span>Product Hunt kl. 09:01. Show HN ca. kl. 15–17. Video 3 (kuponer). Dag-3-tal.</span></li>
+      <li data-from="2026-12-23" data-to="2026-12-23"><span class="d">Ons 23. dec</span><span>"Too late to ship a gift? Make this." Video 5 (QR-kortet). Send koder til 10 små skabere.</span></li>
+      <li data-from="2026-12-24" data-to="2026-12-24"><span class="d">Tor 24. dec<small>juleaften</small></span><span>Morgen: det danske "Glemt en gave til i aften?". Eftermiddag/aften (morgen i USA): "Christmas Eve emergency gift". Video 4 (afstand).</span></li>
+      <li data-from="2026-12-25" data-to="2026-12-25"><span class="d">Fre 25. dec</span><span>"Forgot someone? A late gift still counts." Ægte reaktionsvideoer, med tilladelse.</span></li>
+      <li data-from="2026-12-26" data-to="2026-12-30"><span class="d">26.–30. dec</span><span>Nytår: "Your year in 12 memories", "A gift for the one you kiss at midnight", tak til værterne.</span></li>
+      <li data-from="2026-12-31" data-to="2026-12-31"><span class="d">Tor 31. dec<small>nytårsaften</small></span><span>"Let it unwrap at midnight", med nedtællingen i Premium.</span></li>
+      <li data-from="2027-01-01" data-to="2027-01-31"><span class="d">Januar</span><span>Fødselsdage og tak-gaver. Saml feedback. Overvej en dansk udgave af siden.</span></li>
+      <li data-from="2027-02-01" data-to="2027-02-14"><span class="d">1.–14. feb<small>Valentinsdag er en søndag</small></span><span>Den store chance: grunde, kærlighedsbreve og kuponhæfter. Product Hunt tirsdag 9. februar. Ny videoserie.</span></li>
+      <li data-from="2027-02-15" data-to="2027-12-31"><span class="d">Senere</span><span>UK Mother's Day 7. marts. Mors dag i Danmark og USA 9. maj. Fars dag 5. juni (DK) og 20. juni (USA). Fødselsdage hele året.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="regler" class="band">
+  <div class="wrap">
+    <div class="head"><div><h2>Penge og regler</h2><p>Det her er ikke juridisk rådgivning. Spørg en revisor, når salget tager fart.</p></div></div>
+    <div class="rules">
+      <div class="rule"><h3>Det koster dig intet ekstra</h3><p>Teamet er allerede på Vercel Pro (ca. 20 $ om måneden uanset dette projekt), og Pro må bruges kommercielt. Stripe har intet månedligt gebyr og tager kun en lille procentdel pr. salg. Sæt et loft i Spend Management for en sikkerheds skyld.</p></div>
+      <div class="rule"><h3>CVR</h3><p>Sælger du løbende, er det erhverv. En enkeltmandsvirksomhed oprettes gratis på virk.dk med MitID, og indtægten skal oplyses til Skat.</p></div>
+      <div class="rule"><h3>Moms</h3><p>Under 50.000 kr. i omsætning på 12 måneder skal du ikke momsregistreres i Danmark. Digitalt salg til forbrugere i andre lande har egne regler: EU har en fælles grænse på 10.000 €, og Storbritannien har ingen grænse for udenlandske sælgere. Stripe Tax, Paddle eller Lemon Squeezy kan klare momsen mod et gebyr.</p></div>
+      <div class="rule"><h3>Refusion</h3><p>Vilkårene lover fuld refusion inden for 14 dage. Hold det løfte: refusion er ét klik i Stripe under Payments.</p></div>
+      <div class="rule"><h3>Reklame</h3><p>Får nogen en gratis kode for at poste, skal opslaget mærkes som gave eller reklame (#reklame / #gifted). Ingen falske anmeldelser, ingen spam og ingen købte følgere.</p></div>
+      <div class="rule"><h3>Prisen</h3><p>4,99 $ er sat med <code>PREMIUM_PRICE_CENTS=499</code>. Vil du prøve 6,99 $, så ret værdien til 699 og tryk Redeploy. Det kræver ingen ny kode.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="teknik" class="band alt">
+  <div class="wrap">
+    <div class="head"><div><h2>Teknik og genveje</h2><p>Siden kører i Vercel-projektet tinybow i teamet Melin corporate. Gaverne ligger i den private Blob-store tinybow-gifts i Frankfurt.</p></div></div>
+    <div class="tech">
+      <a href="https://tinybow.vercel.app"><b>Den rigtige side</b><span>tinybow.vercel.app</span></a>
+      <a href="https://tinybow.vercel.app/create"><b>Lav en gave</b><span>tinybow.vercel.app/create</span></a>
+      <a href="https://vercel.com/melin-corporate/tinybow"><b>Vercel-projektet</b><span>Deployments, Logs, Storage, Settings</span></a>
+      <a href="https://dashboard.stripe.com"><b>Stripe</b><span>Salg, refusioner, rabatkoder</span></a>
+      <div><b>Antal gaver</b><span>Vercel → Storage → tinybow-gifts → Browser. Mappen gifts/ har én fil pr. gave.</span></div>
+      <div><b>Selvtjek af lageret</b><span>/api/health?key=… Nøglen er skjult i HEALTH_KEY. Sæt en ny værdi for at bruge det, eller slet den.</span></div>
+      <div><b>Besøgstal</b><span>Web Analytics er slået fra, fordi det kan koste penge. Tjek prisen under Analytics, hvis du vil have det.</span></div>
+      <div><b>Koden</b><span>I Vercel-udrulningen og i Claude-sessionens mappe tinybow (branch 2026-12-20-tinybow). Bed Claude om at lægge den på GitHub.</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>Lavet af Claude den 20. december 2026 · <span class="tag">tinybow</span></footer>
+
+<script>
+{
+  const KEY = "tinybow-morgen-v1";
+  const boxes = [...document.querySelectorAll("#todo input[type=checkbox]")];
+  const count = document.getElementById("count");
+  const bar = document.getElementById("bar");
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch { saved = {}; }
+  boxes.forEach((b) => { if (saved[b.id]) b.checked = true; });
+  const update = () => {
+    const done = boxes.filter((b) => b.checked).length;
+    count.textContent = done + " af " + boxes.length + " klaret";
+    bar.style.width = (done / boxes.length) * 100 + "%";
+  };
+  boxes.forEach((b) => b.addEventListener("change", () => {
+    saved[b.id] = b.checked;
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {}
+    update();
+  }));
+  update();
+
+  const chips = [...document.querySelectorAll("#chips .chip")];
+  const posts = [...document.querySelectorAll("#posts .post")];
+  chips.forEach((c) => c.addEventListener("click", () => {
+    const f = c.dataset.f;
+    chips.forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
+    posts.forEach((p) => { p.hidden = f !== "all" && p.dataset.ch !== f; });
+  }));
+
+  posts.forEach((p) => {
+    const btn = p.querySelector(".copy");
+    const pre = p.querySelector("pre");
+    if (!btn || !pre) return;
+    btn.addEventListener("click", async () => {
+      const label = "Kopier tekst";
+      try {
+        await navigator.clipboard.writeText(pre.textContent);
+        btn.textContent = "Kopieret";
+        btn.classList.add("done");
+      } catch {
+        const r = document.createRange();
+        r.selectNodeContents(pre);
+        const s = getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        btn.textContent = "Markeret: kopier selv";
+      }
+      setTimeout(() => { btn.textContent = label; btn.classList.remove("done"); }, 1800);
+    });
+  });
+
+  addEventListener("claude:export", (e) => {
+    e.detail.setRows("#posts", posts.map((p) => ({
+      Kanal: p.querySelector(".ch")?.textContent || "",
+      Titel: p.querySelector("h3")?.textContent || "",
+      Vejledning: (p.querySelector(".how, ol")?.textContent || "").trim(),
+      Tekst: p.querySelector("pre")?.textContent || "",
+    })));
+  });
+
+  const d = new Date();
+  const today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  document.querySelectorAll("#planlist li").forEach((li) => {
+    if (today >= li.dataset.from && today <= li.dataset.to) {
+      li.classList.add("now");
+      const pill = document.createElement("span");
+      pill.className = "pill";
+      pill.textContent = "Nu";
+      li.querySelector(".d").firstChild.after(pill);
+    }
+  });
+}
+</script>
+</body>
+</html>
