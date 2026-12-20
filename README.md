@@ -60,7 +60,7 @@ With no environment variables the whole site works. Gifts go to `.data/`, and Pr
 - **Rate limits:** a best-effort in-memory limiter on creating gifts, opening gifts, reporting and checkout.
 
 ## Deploying
-The project lives on Vercel and builds with `npm run build`. Functions run in fra1, next to the Blob store. Production is public; preview deployments are behind Vercel Authentication. Adding or changing an environment variable needs a redeploy.
+The project lives on Vercel and builds with `npm run build`. Functions run in fra1, next to the Blob store. Production is public; preview deployments are behind Vercel Authentication. Adding or changing an environment variable needs a redeploy. To deploy on every push to `main`, connect this repository to the Vercel project under Settings → Git.
 
 ## Known limitations
 - A Premium countdown keeps the gift wrapped in the interface only. The text is already in the page source before the reveal time.

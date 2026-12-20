@@ -72,5 +72,5 @@ Vercel → teamets **Settings → Billing → Spend Management**: sæt et beløb
 ## 9. Teknik
 - **Selvtjek af lageret:** `https://tinybow.vercel.app/api/health?key=…`. Nøglen ligger skjult i env var `HEALTH_KEY`, og en skjult værdi kan ikke læses igen. Vil du bruge selvtjekket, så sæt `HEALTH_KEY` til en ny hemmelig tekst på mindst 16 tegn, og tryk Redeploy. Slet variablen for at slå selvtjekket helt fra.
 - **Slet en anmeldt gave:** sæt `ADMIN_TOKEN` (mindst 16 tegn), og send `DELETE /api/gifts/<id>` med headeren `x-admin-token`. Anmeldelser gemmes under `reports/` i Blob-lageret.
-- **Koden** ligger i Vercel-udrulningen (Deployments → Source) og i Claude-sessionens mappe `tinybow` (branch `2026-12-20-tinybow`). Skal den på GitHub, så bed Claude om det.
+- **Koden** ligger offentligt på GitHub: https://github.com/emgaa006/Melin-sharing (branch `main`). Vil du have, at hver ændring på `main` udgives automatisk, så forbind repoet i Vercel: projektet → **Settings → Git → Connect Git Repository**.
 - **Markedsføring:** se `docs/LAUNCH-KIT.md`.
