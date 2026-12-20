@@ -12,3 +12,14 @@ describe("color helpers", () => {
     expect(withAlpha("#ff0000", 0.5)).toBe("rgba(255, 0, 0, 0.5)");
   });
 });
+
+import { readableOn } from "@/lib/color";
+
+describe("readableOn", () => {
+  it("picks dark text on light colors and light text on dark colors", () => {
+    expect(readableOn("#ffffff")).toBe("#1c1712");
+    expect(readableOn("#f3d27e")).toBe("#1c1712");
+    expect(readableOn("#0a0f2c")).toBe("#ffffff");
+    expect(readableOn("#6a5cff")).toBe("#ffffff");
+  });
+});

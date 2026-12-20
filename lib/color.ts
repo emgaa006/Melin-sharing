@@ -18,3 +18,19 @@ export function withAlpha(hex: string, alpha: number): string {
   const [r, g, b] = rgb(hex);
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
+
+function luminance(hex: string): number {
+  const [r, g, b] = rgb(hex).map((v) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+const contrast = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+
+/** Dark ink or white, whichever reads better on `bg`. */
+export function readableOn(bg: string): string {
+  const L = luminance(bg);
+  return contrast(L, luminance("#1c1712")) >= contrast(L, 1) ? "#1c1712" : "#ffffff";
+}
