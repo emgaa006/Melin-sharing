@@ -18,6 +18,7 @@ export interface StripeLike {
     sessions: {
       create(params: Record<string, unknown>): Promise<{ id: string; url: string | null }>;
       retrieve(id: string): Promise<SessionLike>;
+      expire?(id: string): Promise<unknown>;
     };
   };
 }
@@ -39,12 +40,10 @@ export function stripeLike(): StripeLike {
   return getStripe() as unknown as StripeLike;
 }
 
-export async function createCheckout(
-  stripe: StripeLike,
-  opts: { giftId: string; origin: string },
-): Promise<{ url: string }> {
+/** The Checkout Session every Premium purchase uses (also exercised by the owner's self-test). */
+export function checkoutParams(opts: { giftId: string; origin: string }): Record<string, unknown> {
   const price = priceConfig();
-  const session = await stripe.checkout.sessions.create({
+  return {
     mode: "payment",
     client_reference_id: opts.giftId,
     metadata: { giftId: opts.giftId },
@@ -65,9 +64,67 @@ export async function createCheckout(
     allow_promotion_codes: true,
     success_url: `${opts.origin}/api/checkout/confirm?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${opts.origin}/manage/${opts.giftId}?canceled=1`,
-  });
+  };
+}
+
+export async function createCheckout(
+  stripe: StripeLike,
+  opts: { giftId: string; origin: string },
+): Promise<{ url: string }> {
+  const session = await stripe.checkout.sessions.create(checkoutParams(opts));
   if (!session.url) throw new Error("Stripe did not return a checkout link");
   return { url: session.url };
+}
+
+export function keyMode(key: string | undefined): { mode: "none" | "test" | "live" | "unknown"; restricted: boolean } {
+  if (!key) return { mode: "none", restricted: false };
+  const m = /^(sk|rk)_(test|live)_/.exec(key);
+  if (!m) return { mode: "unknown", restricted: false };
+  return { mode: m[2] as "test" | "live", restricted: m[1] === "rk" };
+}
+
+const maskKeys = (text: string) => text.replace(/\b([sr]k)_(test|live)_[A-Za-z0-9*]+/g, "$1_$2_…");
+
+/** Matches no gift id, so a session made by the self-test can never unlock anything. */
+const SELF_TEST_REFERENCE = "self-test";
+
+export interface PaymentsHealth {
+  enabled: boolean;
+  mode: ReturnType<typeof keyMode>["mode"];
+  restricted: boolean;
+  webhook: boolean;
+  /** true: Stripe accepted the same Checkout Session a buyer gets; false: it refused; null: not tried */
+  checkout: boolean | null;
+  ok: boolean;
+  error: string | null;
+}
+
+/**
+ * Owner self-test for payments: creates the exact Checkout Session a buyer would get,
+ * tied to no gift, and expires it straight away. Never returns the key itself.
+ */
+export async function paymentsHealth(stripe: StripeLike | null, origin: string): Promise<PaymentsHealth> {
+  const key = process.env.STRIPE_SECRET_KEY;
+  const h: PaymentsHealth = {
+    enabled: Boolean(key),
+    ...keyMode(key),
+    webhook: Boolean(process.env.STRIPE_WEBHOOK_SECRET),
+    checkout: null,
+    ok: false,
+    error: null,
+  };
+  if (!key) return h;
+  try {
+    const client = stripe ?? stripeLike();
+    const session = await client.checkout.sessions.create(checkoutParams({ giftId: SELF_TEST_REFERENCE, origin }));
+    h.checkout = true;
+    if (client.checkout.sessions.expire) await client.checkout.sessions.expire(session.id).catch(() => undefined);
+  } catch (e) {
+    h.checkout = false;
+    h.error = maskKeys(e instanceof Error ? `${e.name}: ${e.message}` : String(e)).slice(0, 400);
+  }
+  h.ok = h.checkout === true && h.webhook;
+  return h;
 }
 
 const isPaid = (s: SessionLike) => s.payment_status === "paid" || s.payment_status === "no_payment_required";

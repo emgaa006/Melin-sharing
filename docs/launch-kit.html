@@ -160,14 +160,14 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
     </div>
     <ul class="todo" id="todo">
       <li><label><input type="checkbox" id="t-stripe"><span><b>Opret en Stripe-konto</b><small>Gratis, intet månedligt gebyr: <a href="https://dashboard.stripe.com/register">dashboard.stripe.com/register</a>. Udfyld dine oplysninger og din bankkonto.</small></span></label></li>
-      <li><label><input type="checkbox" id="t-testkey"><span><b>Læg test-nøglen i Vercel og tryk Redeploy</b><small>Kopier din <code>sk_test_…</code> fra <a href="https://dashboard.stripe.com/test/apikeys">API keys</a>. Gem den som <code>STRIPE_SECRET_KEY</code> (Production) under <a href="https://vercel.com/melin-corporate/tinybow/settings/environment-variables">Environment Variables</a>, og tryk Deployments → ⋯ → Redeploy.</small></span></label></li>
+      <li><label><input type="checkbox" id="t-testkey"><span><b>Lav en begrænset test-nøgle, og læg den i Vercel</b><small>Opret under <a href="https://dashboard.stripe.com/test/apikeys">API keys</a> en nøgle med begrænsede rettigheder: Checkout Sessions, Products og Prices på Write. Gem <code>rk_test_…</code> som <code>STRIPE_SECRET_KEY</code> (Production og Preview, Sensitive) under <a href="https://vercel.com/melin-corporate/tinybow/settings/environment-variables">Environment Variables</a>.</small></span></label></li>
+      <li><label><input type="checkbox" id="t-hook"><span><b>Opret webhooken i Stripe</b><small>Påkrævet. Endpoint <code>https://tinybow.vercel.app/api/stripe/webhook</code> med hændelserne <code>checkout.session.completed</code> og <code>checkout.session.async_payment_succeeded</code>. Gem signing secret (<code>whsec_…</code>) som <code>STRIPE_WEBHOOK_SECRET</code>, og bed Claude udgive siden igen.</small></span></label></li>
       <li><label><input type="checkbox" id="t-testbuy"><span><b>Lav et testkøb</b><small>Lav en gave, tryk Unlock Premium, og betal med kortet <code>4242 4242 4242 4242</code>, en vilkårlig fremtidig dato og en vilkårlig CVC.</small></span></label></li>
-      <li><label><input type="checkbox" id="t-live"><span><b>Skift til live-nøglen</b><small>Erstat værdien med din <code>sk_live_…</code>, og tryk Redeploy igen. Nu kan du sælge.</small></span></label></li>
+      <li><label><input type="checkbox" id="t-live"><span><b>Skift til live-nøglen</b><small>Aktivér kontoen i Stripe. Lav samme nøgle (<code>rk_live_…</code>) og samme webhook i live, erstat de to værdier i Vercel, og udgiv igen. Nu kan du sælge.</small></span></label></li>
       <li><label><input type="checkbox" id="t-owner"><span><b>Skriv dine oplysninger ind</b><small><code>CONTACT_EMAIL</code>, <code>OWNER_NAME</code>, <code>OWNER_ADDRESS</code> og evt. <code>OWNER_VAT</code>. Læg dem ind sammen med nøglen, så er én Redeploy nok.</small></span></label></li>
       <li><label><input type="checkbox" id="t-spend"><span><b>Sæt et loft over regningen</b><small>Vercel → teamets Settings → Billing → Spend Management. Vælg et beløb, få besked, og lad projekterne pause, hvis loftet nås.</small></span></label></li>
       <li><label><input type="checkbox" id="t-gift"><span><b>Lav din egen gave</b><small>Til en du holder af. Optag skærmen, mens den pakkes op: det er råmaterialet til dine videoer.</small></span></label></li>
       <li><label><input type="checkbox" id="t-post"><span><b>Post video 1, X-tråden og LinkedIn</b><small>Teksterne ligger under <a href="#opslag">Opslag</a>. Skriv det rigtige tal, også når det er 0 $.</small></span></label></li>
-      <li><label><input type="checkbox" id="t-hook"><span><b>Webhook i Stripe <span class="opt">(valgfrit)</span></b><small>Endpoint <code>https://tinybow.vercel.app/api/stripe/webhook</code>, hændelserne <code>checkout.session.completed</code> og <code>checkout.session.async_payment_succeeded</code>. Signing secret → <code>STRIPE_WEBHOOK_SECRET</code> → Redeploy.</small></span></label></li>
     </ul>
   </div>
 </section>
@@ -435,7 +435,7 @@ Gratis at bruge. Omsætning indtil videre: 0 kr. Jeg deler de ærlige tal frem t
       <a href="https://vercel.com/melin-corporate/tinybow"><b>Vercel-projektet</b><span>Deployments, Logs, Storage, Settings</span></a>
       <a href="https://dashboard.stripe.com"><b>Stripe</b><span>Salg, refusioner, rabatkoder</span></a>
       <div><b>Antal gaver</b><span>Vercel → Storage → tinybow-gifts → Browser. Mappen gifts/ har én fil pr. gave.</span></div>
-      <div><b>Selvtjek af lageret</b><span>/api/health?key=… Nøglen er skjult i HEALTH_KEY. Sæt en ny værdi for at bruge det, eller slet den.</span></div>
+      <div><b>Selvtjek af lager og betaling</b><span>/api/health?key=… viser, om gaver kan gemmes, og om Stripe godtager en betaling. Nøglen er skjult i HEALTH_KEY.</span></div>
       <div><b>Besøgstal</b><span>Web Analytics er slået fra, fordi det kan koste penge. Tjek prisen under Analytics, hvis du vil have det.</span></div>
       <a href="https://github.com/emgaa006/Melin-sharing"><b>Koden på GitHub</b><span>github.com/emgaa006/Melin-sharing (main, offentligt). Forbind repoet i Vercel under Settings → Git, så udgives hver ændring automatisk.</span></a>
     </div>

@@ -40,14 +40,14 @@ With no environment variables the whole site works. Gifts go to `.data/`, and Pr
 | Name | When | What it does |
 |---|---|---|
 | `BLOB_READ_WRITE_TOKEN` | on Vercel | Set automatically when the private Blob store is connected. On Vercel without it, storage refuses to start. |
-| `STRIPE_SECRET_KEY` | to sell | Turns on Premium checkout. Without it `/api/checkout` answers 503 `payments_disabled`. |
-| `STRIPE_WEBHOOK_SECRET` | optional | Unlocks Premium even if the buyer never returns from Stripe. Endpoint `/api/stripe/webhook`, events `checkout.session.completed` and `checkout.session.async_payment_succeeded`. |
+| `STRIPE_SECRET_KEY` | to sell | Turns on Premium checkout. Use a restricted key (`rk_…`) with Checkout Sessions, Products and Prices set to Write. Without it `/api/checkout` answers 503 `payments_disabled`. |
+| `STRIPE_WEBHOOK_SECRET` | to sell | Required: unlocks Premium even if the buyer never returns from Stripe. Endpoint `/api/stripe/webhook`, events `checkout.session.completed` and `checkout.session.async_payment_succeeded`. |
 | `PREMIUM_PRICE_CENTS` | optional | Price in the currency's smallest unit (50–100000). Default `499`. |
 | `PREMIUM_CURRENCY` | optional | Three-letter currency code. Default `usd`. |
 | `NEXT_PUBLIC_SITE_URL` | optional | Canonical origin, for example a custom domain. Otherwise the request origin or the Vercel production URL is used. |
 | `CONTACT_EMAIL`, `OWNER_NAME`, `OWNER_ADDRESS`, `OWNER_VAT` | before selling | Shown on `/contact`, `/terms` and `/privacy`. |
 | `ADMIN_TOKEN` | optional | At least 16 characters. `DELETE /api/gifts/<id>` with header `x-admin-token` removes any gift and its photos. |
-| `HEALTH_KEY` | optional | At least 16 characters. `GET /api/health?key=…` creates, overwrites, reads and deletes one file in the store and reports each step; 404 without the key. |
+| `HEALTH_KEY` | optional | At least 16 characters. `GET /api/health?key=…` creates, overwrites, reads and deletes one file in the store, and, when Stripe is configured, creates the buyer's Checkout Session for no gift and expires it at once; it reports each step. 404 without the key. |
 
 ## How it works
 - **Validation:** `lib/gift-schema.ts` checks and cleans everything a maker sends. It enforces length limits, strips control and bidi characters, and only accepts song links from an allowlist of music services over https.

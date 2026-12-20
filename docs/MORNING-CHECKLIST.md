@@ -9,22 +9,24 @@ Vercel-projekt: **tinybow** i teamet *Melin corporate*. Lager: den private Blob-
 ## 1. Tænd for betaling (15 min) – det eneste der står mellem siden og penge
 
 1. Opret en konto på **stripe.com**. Det er gratis at oprette. Stripe tager kun et lille gebyr pr. salg og intet månedligt gebyr.
-2. Udfyld Stripes oplysninger om dig/din virksomhed og din bankkonto (se punkt 6 om CVR).
-3. Stripe → **Developers → API keys** (eller søg på "API keys" i Stripe). Start i **test mode / sandbox** og kopier din *Secret key*. Den begynder med `sk_test_`.
-4. Vercel → projektet **tinybow** → **Settings → Environment Variables** → *Add*:
-   - Key: `STRIPE_SECRET_KEY`
-   - Value: din nøgle
-   - Environment: **Production** (gerne også Preview)
-5. Vercel → **Deployments** → den øverste (Production) → menuen **⋯ → Redeploy**. Vent til den står *Ready* (ca. 1 min).
-6. **Testkøb:** lav en gave på siden → *Unlock Premium* → betal med testkortet **4242 4242 4242 4242**, en vilkårlig fremtidig udløbsdato og en vilkårlig CVC. Du bør lande på din gaves side med Premium låst op.
-7. **Gå live:** skift fra test til live i Stripe og kopier den rigtige nøgle (`sk_live_…`). Erstat værdien af `STRIPE_SECRET_KEY` i Vercel, og tryk **Redeploy** igen.
+2. Slå **test mode** til (eller vælg en sandbox). Så koster det ingenting at prøve.
+3. **Nøgle med kun de rettigheder siden behøver:** Stripe → **Developers → API keys → Create secret key**, og vælg begrænsede rettigheder (restricted). Kald nøglen *Tinybow*, og giv den **Checkout Sessions: Write**, **Products: Write** og **Prices: Write**. Alt andet skal stå på *None*. Kopier nøglen. Den begynder med `rk_test_`.
+4. **Webhook (påkrævet):** Stripe → **Developers → Webhooks → Add endpoint** (eller *Add destination*):
+   - URL: `https://tinybow.vercel.app/api/stripe/webhook`
+   - Hændelser: `checkout.session.completed` og `checkout.session.async_payment_succeeded`
 
-### Valgfrit: webhook (anbefalet, 5 min)
-Den sikrer, at Premium låses op, selv hvis køberen lukker fanen før de kommer tilbage fra Stripe.
-1. Stripe → **Developers → Webhooks → Add endpoint**.
-2. URL: `https://tinybow.vercel.app/api/stripe/webhook`
-3. Hændelser: `checkout.session.completed` og `checkout.session.async_payment_succeeded`.
-4. Kopier *Signing secret* (`whsec_…`) → Vercel env var `STRIPE_WEBHOOK_SECRET` → **Redeploy**.
+   Kopier *Signing secret*, der begynder med `whsec_`. Webhooken låser Premium op, også hvis køberen lukker fanen, før de kommer tilbage fra Stripe.
+5. **Vercel** → projektet **tinybow** → **Settings → Environment Variables**. Opret:
+   - `STRIPE_SECRET_KEY` med nøglen fra trin 3
+   - `STRIPE_WEBHOOK_SECRET` med værdien fra trin 4
+
+   Vælg Production og Preview, og slå **Sensitive** til, så værdien ikke kan læses igen.
+6. **Udgiv igen:** Vercel → **Deployments** → den øverste → **⋯ → Redeploy**. Eller bed Claude om det: Claude kan også køre selvtjekket (punkt 9), som viser, om Stripe godtager nøglen.
+7. **Testkøb:** lav en gave på siden → *Unlock Premium* → betal med testkortet **4242 4242 4242 4242**, en vilkårlig fremtidig udløbsdato og en vilkårlig CVC. Du bør lande på din gaves side med Premium låst op.
+8. **Gå live:**
+   - Aktivér kontoen i Stripe: dine oplysninger, bankkonto, hjemmesiden `https://tinybow.vercel.app` og et kort navn på kontoudtoget som `TINYBOW`.
+   - Slå test mode fra, og lav samme nøgle (`rk_live_`) og samme webhook i live.
+   - Erstat de to værdier i Vercel, og udgiv igen.
 
 ### Gratis Premium-koder (godt til venner og influencere)
 Rabatkoder er slået til i betalingen. Stripe → **Product catalog → Coupons** (eller søg på "Coupons"): lav en kupon på 100 %, og lav så en *Promotion code*, fx `JUL2026`. Med koden kan modtageren låse Premium op gratis.
@@ -70,7 +72,7 @@ Vercel → teamets **Settings → Billing → Spend Management**: sæt et beløb
 - **Besøgstal:** Vercel Web Analytics er *ikke* slået til, fordi det kan koste penge. Vil du have det, så tjek prisen under **Analytics → Enable**. Koden er klar.
 
 ## 9. Teknik
-- **Selvtjek af lageret:** `https://tinybow.vercel.app/api/health?key=…`. Nøglen ligger skjult i env var `HEALTH_KEY`, og en skjult værdi kan ikke læses igen. Vil du bruge selvtjekket, så sæt `HEALTH_KEY` til en ny hemmelig tekst på mindst 16 tegn, og tryk Redeploy. Slet variablen for at slå selvtjekket helt fra.
+- **Selvtjek af lager og betaling:** `https://tinybow.vercel.app/api/health?key=…` gemmer og sletter en testfil. Er Stripe sat op, opretter den også en betaling, som ikke hører til nogen gave, og annullerer den med det samme. Under `payments` viser den, om Stripe godtog den (`checkout`), om webhooken er sat (`webhook`), test eller live (`mode`) og Stripes forklaring ved fejl. Nøglen ligger skjult i env var `HEALTH_KEY`, og en skjult værdi kan ikke læses igen. Vil du bruge selvtjekket, så sæt `HEALTH_KEY` til en ny hemmelig tekst på mindst 16 tegn, og tryk Redeploy. Slet variablen for at slå selvtjekket helt fra.
 - **Slet en anmeldt gave:** sæt `ADMIN_TOKEN` (mindst 16 tegn), og send `DELETE /api/gifts/<id>` med headeren `x-admin-token`. Anmeldelser gemmes under `reports/` i Blob-lageret.
 - **Koden** ligger offentligt på GitHub: https://github.com/emgaa006/Melin-sharing (branch `main`). Vil du have, at hver ændring på `main` udgives automatisk, så forbind repoet i Vercel: projektet → **Settings → Git → Connect Git Repository**.
 - **Markedsføring:** se `docs/LAUNCH-KIT.md`.

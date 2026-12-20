@@ -1,6 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { nanoid } from "nanoid";
 import { json } from "@/lib/http";
+import { paymentsHealth, type PaymentsHealth } from "@/lib/payments";
 import { getStore } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
@@ -14,8 +15,9 @@ function keyMatches(given: string | null): boolean {
 }
 
 /**
- * Storage self-test for the owner: creates, overwrites, reads and deletes one
- * small file. Hidden (404) unless ?key= matches the HEALTH_KEY env var.
+ * Self-test for the owner: creates, overwrites, reads and deletes one small file
+ * in storage, and checks that Stripe accepts a Premium checkout. Hidden (404)
+ * unless ?key= matches the HEALTH_KEY env var.
  */
 export async function GET(req: Request) {
   if (!keyMatches(new URL(req.url).searchParams.get("key"))) {
@@ -33,6 +35,7 @@ export async function GET(req: Request) {
     deleted: false,
     ms: 0,
     error: null as string | null,
+    payments: null as PaymentsHealth | null,
   };
   const store = getStore();
   try {
@@ -52,6 +55,7 @@ export async function GET(req: Request) {
     }
   }
   result.ok = result.write && result.overwrite && result.read && result.deleted;
+  result.payments = await paymentsHealth(null, result.origin);
   result.ms = Date.now() - started;
   if (!result.ok) console.error("health check failed", result);
   return json(result, result.ok ? 200 : 500);
