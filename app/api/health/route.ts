@@ -26,6 +26,7 @@ export async function GET(req: Request) {
   const result = {
     ok: false,
     store: process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID ? "blob" : "fs",
+    origin: new URL(req.url).origin,
     write: false,
     overwrite: false,
     read: false,
