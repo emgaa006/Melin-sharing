@@ -1,26 +1,76 @@
 # Tinybow – morgen-tjekliste
 
-Siden kører: https://tinybow.vercel.app (gratis gaver virker; Premium kan ikke købes endnu).
+**Status:** siden kører på https://tinybow.vercel.app. Alle kan lave og sende gratis gaver. Det er testet på den rigtige server, at det virker at gemme gaver. **Premium (4,99 $ pr. gave) kan ikke købes endnu**: det kræver din Stripe-nøgle (punkt 1). Der er tjent 0 kr. indtil videre.
 
-## 1. Tænd for betaling (det eneste der står mellem siden og penge)
-1. Opret en Stripe-konto på stripe.com (gratis; Stripe tager kun gebyr når der sælges).
-2. Stripe → Developers → API keys → kopier din **Secret key** (`sk_live_...`, eller `sk_test_...` til en prøve).
-3. Vercel → projektet **tinybow** → Settings → Environment Variables → tilføj `STRIPE_SECRET_KEY` (Production).
-4. Deployments → den nyeste → **Redeploy**. Derefter virker knappen "Unlock Premium" ($4.99 pr. gave).
-5. Prøv et køb med test-nøglen og kortet 4242 4242 4242 4242, og skift så til live-nøglen.
+Vercel-projekt: **tinybow** i teamet *Melin corporate*. Lager: den private Blob-store *tinybow-gifts* i Frankfurt.
 
-## 2. Før du sælger: dine oplysninger (vises på /contact og /terms)
-Tilføj som env vars i Vercel: `CONTACT_EMAIL`, `OWNER_NAME`, `OWNER_ADDRESS`, `OWNER_VAT` (CVR, hvis du har et). Redeploy.
+---
 
-## 3. Sikkerhed for pengepungen
-Vercel → Settings → Billing → **Spend Management**: sæt et loft, så regningen aldrig kan overstige det, du vælger.
+## 1. Tænd for betaling (15 min) – det eneste der står mellem siden og penge
 
-## 4. Få besøgende (gratis)
-- Lav din egen gave til en du holder af, og del den. Optag skærmen mens den pakkes op → TikTok/Reels/Stories.
-- Del linket i dine egne grupper og hos venner: "Sidste-øjebliks-julegave på 5 minutter".
-- Datoer: 21.–24. dec (jul), 31. dec (nytår), 14. feb (Valentines).
-- Ingen falske anmeldelser – vis rigtige reaktioner.
+1. Opret en konto på **stripe.com**. Det er gratis at oprette. Stripe tager kun et lille gebyr pr. salg og intet månedligt gebyr.
+2. Udfyld Stripes oplysninger om dig/din virksomhed og din bankkonto (se punkt 6 om CVR).
+3. Stripe → **Developers → API keys** (eller søg på "API keys" i Stripe). Start i **test mode / sandbox** og kopier din *Secret key*. Den begynder med `sk_test_`.
+4. Vercel → projektet **tinybow** → **Settings → Environment Variables** → *Add*:
+   - Key: `STRIPE_SECRET_KEY`
+   - Value: din nøgle
+   - Environment: **Production** (gerne også Preview)
+5. Vercel → **Deployments** → den øverste (Production) → menuen **⋯ → Redeploy**. Vent til den står *Ready* (ca. 1 min).
+6. **Testkøb:** lav en gave på siden → *Unlock Premium* → betal med testkortet **4242 4242 4242 4242**, en vilkårlig fremtidig udløbsdato og en vilkårlig CVC. Du bør lande på din gaves side med Premium låst op.
+7. **Gå live:** skift fra test til live i Stripe og kopier den rigtige nøgle (`sk_live_…`). Erstat værdien af `STRIPE_SECRET_KEY` i Vercel, og tryk **Redeploy** igen.
 
-## Teknisk
-- Selvtjek af lageret: `/api/health?key=...` (nøglen står i env var `HEALTH_KEY`). Slet `HEALTH_KEY` for at slå det fra.
-- Koden ligger i Vercel-udrulningen og i denne mappe (branch `2026-12-20-tinybow`).
+### Valgfrit: webhook (anbefalet, 5 min)
+Den sikrer, at Premium låses op, selv hvis køberen lukker fanen før de kommer tilbage fra Stripe.
+1. Stripe → **Developers → Webhooks → Add endpoint**.
+2. URL: `https://tinybow.vercel.app/api/stripe/webhook`
+3. Hændelser: `checkout.session.completed` og `checkout.session.async_payment_succeeded`.
+4. Kopier *Signing secret* (`whsec_…`) → Vercel env var `STRIPE_WEBHOOK_SECRET` → **Redeploy**.
+
+### Gratis Premium-koder (godt til venner og influencere)
+Rabatkoder er slået til i betalingen. Stripe → **Product catalog → Coupons** (eller søg på "Coupons"): lav en kupon på 100 %, og lav så en *Promotion code*, fx `JUL2026`. Med koden kan modtageren låse Premium op gratis.
+
+---
+
+## 2. Før du sælger: dine oplysninger (5 min)
+Siderne /contact, /terms og /privacy viser dem. Tilføj i Vercel (Production), og tryk derefter **Redeploy**:
+
+| Navn | Eksempel |
+|---|---|
+| `CONTACT_EMAIL` | den mail kunderne skal skrive til |
+| `OWNER_NAME` | dit navn eller firmanavn |
+| `OWNER_ADDRESS` | adresse (kræves af EU's regler for netbutikker) |
+| `OWNER_VAT` | dit CVR-nummer, hvis du har et |
+
+Du kan lægge alle variabler ind først (Stripe og dine oplysninger) og så nøjes med at trykke **Redeploy** én gang.
+
+---
+
+## 3. Vercel-abonnement
+Teamet *Melin corporate* er allerede på **Pro** (ca. 20 $/md., som du betaler uanset dette projekt). Pro må bruges kommercielt; det gratis Hobby-abonnement må ikke. Projektet her koster **ikke noget ekstra** ved normal trafik.
+
+## 4. Spend Management: et loft over regningen (2 min)
+Vercel → teamets **Settings → Billing → Spend Management**: sæt et beløb, og vælg at få besked og at pause projekterne, hvis loftet nås. Så kan regningen aldrig løbe løbsk, heller ikke hvis en video går viralt.
+
+## 5. Eget domæne (valgfrit, koster penge)
+`tinybow.vercel.app` virker fint. Et eget domæne (fx `tinybow.gift` eller `gettinybow.com`) ser mere troværdigt ud og koster typisk 10–40 $ om året. Køb det kun, hvis du vil. Det kan tilføjes under **Settings → Domains**, og derefter sætter du `NEXT_PUBLIC_SITE_URL=https://ditdomæne` og trykker **Redeploy**.
+
+## 6. Penge, moms og regler (ikke juridisk rådgivning)
+- **CVR:** sælger du løbende, er det erhverv. En enkeltmandsvirksomhed oprettes gratis på virk.dk med MitID. Indtægten skal oplyses til Skat.
+- **Moms:** under 50.000 kr. i omsætning på 12 måneder skal du ikke momsregistreres i Danmark. Salg af digitale ydelser til forbrugere i andre lande har egne regler: EU har en fælles grænse på 10.000 €, og fx Storbritannien har ingen grænse for udenlandske sælgere. Spørg en revisor, når salget tager fart. Stripe Tax eller en "merchant of record" som Paddle eller Lemon Squeezy kan håndtere moms for dig mod et gebyr pr. salg.
+- **Fortrydelsesret og refusion:** vilkårene lover fuld refusion inden for 14 dage. Hold det løfte: refusion klares med ét klik i Stripe under *Payments → Refund*.
+- **Reklame:** får en influencer en gratis kode, skal de skrive, at det er en gave eller reklame (#reklame / #gifted).
+
+## 7. Pris
+4,99 $ er sat via `PREMIUM_PRICE_CENTS=499` og `PREMIUM_CURRENCY=usd`. Vil du prøve fx 6,99 $, så ret værdien til `699` og tryk **Redeploy**. Det kræver ingen ny kode.
+
+## 8. Se hvordan det går
+- **Salg:** Stripe-dashboardet (appen findes også på mobilen).
+- **Antal gaver:** Vercel → **Storage → tinybow-gifts → Browser**. Mappen `gifts/` har én fil pr. gave.
+- **Fejl:** Vercel → projektet → **Logs**.
+- **Besøgstal:** Vercel Web Analytics er *ikke* slået til, fordi det kan koste penge. Vil du have det, så tjek prisen under **Analytics → Enable**. Koden er klar.
+
+## 9. Teknik
+- **Selvtjek af lageret:** `https://tinybow.vercel.app/api/health?key=…`. Nøglen ligger skjult i env var `HEALTH_KEY`, og en skjult værdi kan ikke læses igen. Vil du bruge selvtjekket, så sæt `HEALTH_KEY` til en ny hemmelig tekst på mindst 16 tegn, og tryk Redeploy. Slet variablen for at slå selvtjekket helt fra.
+- **Slet en anmeldt gave:** sæt `ADMIN_TOKEN` (mindst 16 tegn), og send `DELETE /api/gifts/<id>` med headeren `x-admin-token`. Anmeldelser gemmes under `reports/` i Blob-lageret.
+- **Koden** ligger i Vercel-udrulningen (Deployments → Source) og i Claude-sessionens mappe `tinybow` (branch `2026-12-20-tinybow`). Skal den på GitHub, så bed Claude om det.
+- **Markedsføring:** se `docs/LAUNCH-KIT.md`.
